@@ -26,7 +26,7 @@ def verify_gaussian_invariance():
     s3 = sp.symbols(f"s3_0:{M}")
     q = sp.symbols(f"q_0:{M}")
     e = sp.symbols(f"e_0:{M}")
-    lam_s, lam_3, lam_q, cs = sp.symbols("lam_s lam_3 lam_q c_s")
+    lam_s, lam_3, lam_q, lam_e, lam_e2, cs = sp.symbols("lam_s lam_3 lam_q lam_e lam_e2 c_s")
     chi_s, chi_q, chi_e = sp.symbols("chi_s chi_q chi_e", positive=True)
 
     # Skew-symmetric discrete derivative (D f)_j = (f_{j+1} - f_{j-1}) / 2
@@ -104,9 +104,13 @@ def verify_gaussian_invariance():
         jq[j] = (
             sp.Rational(1, 4) * lam_s * sum(sv[a][j] ** 2 + sv[a][jp] ** 2 for a in range(3))
             + sp.Rational(1, 6) * lam_q * (q[j] ** 2 + q[j] * q[jp] + q[jp] ** 2)
+            + sp.Rational(1, 4) * lam_e2 * (e[j] ** 2 + e[jp] ** 2)
             + sp.Rational(1, 2) * cs * (e[j] + e[jp])
         )
-        je[j] = sp.Rational(1, 2) * cs * (q[j] + q[jp])
+        je[j] = (
+            sp.Rational(1, 4) * lam_e * (q[j] + q[jp]) * (e[j] + e[jp])
+            + sp.Rational(1, 2) * cs * (q[j] + q[jp])
+        )
 
     Fs = [[-(js[a][j] - js[a][(j - 1) % M]) for j in range(M)] for a in range(3)]
     Fq = [-(jq[j] - jq[(j - 1) % M]) for j in range(M)]
@@ -123,28 +127,41 @@ def verify_gaussian_invariance():
     div_e = sum(sp.diff(Fe[j], e[j]) for j in range(M))
     liouville_div = sp.simplify(div_s + div_q + div_e)
 
-    # Check exact dH_G / dt = 0 when lam_3 * chi_q == lam_s * chi_s (and chi_q == chi_e for cs term)!
+    # Check exact dH_G / dt = 0 when lam_s*chi_s == lam_3*chi_q, lam_e2*chi_e == lam_e*chi_q, and chi_e == chi_q!
     dHG = sp.expand(
         sum(sv[a][j] * Fs[a][j] / chi_s for a in range(3) for j in range(M))
         + sum(q[j] * Fq[j] / chi_q for j in range(M))
         + sum(e[j] * Fe[j] / chi_e for j in range(M))
     )
-    dHG_db = sp.simplify(dHG.subs({lam_s: lam_3 * chi_q / chi_s, chi_e: chi_q}))
+    # First verify nonlinear couplings preserve H_G for ARBITRARY chi_s, chi_q, chi_e!
+    dHG_nl_db = sp.simplify(
+        dHG.subs(cs, 0).subs({
+            lam_s: lam_3 * chi_q / chi_s,
+            lam_e2: lam_e * chi_q / chi_e,
+        })
+    )
+    # Then include symmetric sound coupling c_s (which additionally requires chi_e == chi_q):
+    dHG_db = sp.simplify(
+        dHG.subs({
+            lam_s: lam_3 * chi_q / chi_s,
+            lam_e2: lam_e * chi_q / chi_e,
+        }).subs(chi_e, chi_q)
+    )
+    dHG_db_ok = bool(dHG_nl_db == 0 and dHG_db == 0)
 
-    # Also check: Wait — for q_{j+1}^2 * s_j? No, check the exact cross term in dHG before sub:
-    # Coefficient of q_1 * s1_0 * s1_1 in dHG!
-    dHG_mismatch = sp.simplify(dHG.subs({chi_e: chi_q, lam_q: 0, cs: 0}))
-    # Also verify exact continuum detailed-balance relation matches (2/3) factor? No, lam_s*chi_s = lam_3*chi_q!
+    dHG_mismatch = sp.simplify(dHG.subs({chi_e: chi_q, lam_q: 0, lam_e: 0, lam_e2: 0, cs: 0}))
+    dHG_e_mismatch = sp.simplify(dHG.subs({lam_s: lam_3 * chi_q / chi_s, lam_q: 0, lam_3: 0, cs: 0}))
     return {
         "discrete_flux_conserves_Qa": bool(all(x == 0 for x in cons_Qa)),
         "discrete_flux_conserves_Q3": bool(cons_Q3 == 0),
         "discrete_flux_conserves_E": bool(cons_E == 0),
         "global_liouville_divergence_zero": bool(liouville_div == 0),
-        "discrete_gaussian_HG_invariant_at_DB": bool(dHG_db == 0),
-        "detailed_balance_condition": "lam_s * chi_s = lam_3 * chi_q",
+        "discrete_gaussian_HG_invariant_at_DB": dHG_db_ok,
+        "detailed_balance_condition": "lam_s * chi_s = lam_3 * chi_q AND lam_e2 * chi_e = lam_e * chi_q (plus chi_e = chi_q for symmetric c_s)",
         "discrete_scheme_verified_sites": M,
-        "flux_note": "j^a_{j+1/2}=(lam_3/4)(q_j+q_{j+1})(s^a_j+s^a_{j+1}), j^q_{j+1/2}=(lam_s/4)(|s_j|^2+|s_{j+1}|^2)+(lam_q/6)(q_j^2+q_j q_{j+1}+q_{j+1}^2)",
+        "flux_note": "j^a_{j+1/2}=(lam_3/4)(q_j+q_{j+1})(s^a_j+s^a_{j+1}), j^q_{j+1/2}=(lam_s/4)(|s_j|^2+|s_{j+1}|^2)+(lam_q/6)(q_j^2+q_j q_{j+1}+q_{j+1}^2)+(lam_e2/4)(e_j^2+e_{j+1}^2)+(c_s/2)(e_j+e_{j+1}), j^e_{j+1/2}=(lam_e/4)(q_j+q_{j+1})(e_j+e_{j+1})+(c_s/2)(q_j+q_{j+1})",
         "nonzero_when_DB_violated": bool(dHG_mismatch != 0),
+        "nonzero_when_e_DB_violated": bool(dHG_e_mismatch != 0),
     }
 
 
@@ -313,6 +330,7 @@ def main():
         "liouville_div_zero": g["global_liouville_divergence_zero"],
         "gaussian_HG_invariant_at_DB": g["discrete_gaussian_HG_invariant_at_DB"],
         "DB_violation_detected": g["nonzero_when_DB_violated"],
+        "e_DB_violation_detected": g["nonzero_when_e_DB_violated"],
         "I_s_symmetry_lt_1e40": bool(m["I_s_symmetry_err"] < 1e-40 and m["I0_split_err"] < 1e-40),
         "mct_residuals_lt_1e40": m["all_mct_residuals_lt_1e40"],
         "u1_decoupled_r_is_1": m["u1_decoupled_r_equals_1"],

@@ -10,3 +10,4 @@
 {"event": "slurm_run", "jid": "64190551", "pack": "64190799", "rc": 124, "note": "T1 15/15 True, T2 16/16 True, T3 12/12 True; caught prove_t4 LUsolve expression swell"}
 {"event": "bug_caught", "id": "t4_t5_quad_tamper", "note": "Fixed prove_t4 DomainMatrix/include_j2/Lanczos+b/Jz, prove_t5 NFKC/super-diffusion, t1_ll_quad [0.05,100], test_tamper runs[5]"}
 {"event": "final_gates", "utc": "2026-12-30T04:58Z", "theorems": "T1-T5 True", "cross_check": "22/22", "tamper": "34/34", "pdfs_verified": "22/22"}
+{"event": "revision_1", "issue": 14724, "comment_id": 8214849778, "utc": "2026-12-30T10:14Z", "fixes": ["T1 restated as tree-level weak-coupling power counting at D>0", "T3 general 5-mode adds lam_e*e*q3 and (lam_e2/2)*e^2 with DB lam_e2*chi_e=lam_e*chi_q plus XXX j_e==q3 reduction note and N=96 typo fix", "T4 theorem_4.md exact #5068 table N=2..6 below and N=7 above plus GMRES(40) label"]}

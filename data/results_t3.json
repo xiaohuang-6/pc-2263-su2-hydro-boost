@@ -6,6 +6,7 @@
     "discrete_conserves_E": true,
     "discrete_conserves_Q3": true,
     "discrete_conserves_Qa": true,
+    "e_DB_violation_detected": true,
     "gamma3_crossover_exact": true,
     "gaussian_HG_invariant_at_DB": true,
     "liouville_div_zero": true,
@@ -310,15 +311,16 @@
     "samples_requested": 600
   },
   "gaussian_invariance": {
-    "detailed_balance_condition": "lam_s * chi_s = lam_3 * chi_q",
+    "detailed_balance_condition": "lam_s * chi_s = lam_3 * chi_q AND lam_e2 * chi_e = lam_e * chi_q (plus chi_e = chi_q for symmetric c_s)",
     "discrete_flux_conserves_E": true,
     "discrete_flux_conserves_Q3": true,
     "discrete_flux_conserves_Qa": true,
     "discrete_gaussian_HG_invariant_at_DB": true,
     "discrete_scheme_verified_sites": 5,
-    "flux_note": "j^a_{j+1/2}=(lam_3/4)(q_j+q_{j+1})(s^a_j+s^a_{j+1}), j^q_{j+1/2}=(lam_s/4)(|s_j|^2+|s_{j+1}|^2)+(lam_q/6)(q_j^2+q_j q_{j+1}+q_{j+1}^2)",
+    "flux_note": "j^a_{j+1/2}=(lam_3/4)(q_j+q_{j+1})(s^a_j+s^a_{j+1}), j^q_{j+1/2}=(lam_s/4)(|s_j|^2+|s_{j+1}|^2)+(lam_q/6)(q_j^2+q_j q_{j+1}+q_{j+1}^2)+(lam_e2/4)(e_j^2+e_{j+1}^2)+(c_s/2)(e_j+e_{j+1}), j^e_{j+1/2}=(lam_e/4)(q_j+q_{j+1})(e_j+e_{j+1})+(c_s/2)(q_j+q_{j+1})",
     "global_liouville_divergence_zero": true,
-    "nonzero_when_DB_violated": true
+    "nonzero_when_DB_violated": true,
+    "nonzero_when_e_DB_violated": true
   },
   "mct_1loop": {
     "I0_exact_50dps": "0.62210983510711152654029436547095554",
