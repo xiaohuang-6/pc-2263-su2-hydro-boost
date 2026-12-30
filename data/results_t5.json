@@ -1,0 +1,483 @@
+{
+  "checked_by_calculation": true,
+  "checks": {
+    "all_22_primary_pdfs_verified": true,
+    "haar_preserved_all_eta": true,
+    "hei_is_heisenberg": true,
+    "int_is_ishimori_sklyanin": true,
+    "yb_broken_at_eta0p5_and_1": true,
+    "yb_exact_at_eta0": true
+  },
+  "classical_benchmark": {
+    "L": 192,
+    "chains": [
+      {
+        "C0": [
+          0.0866682422402,
+          0.0596015231737,
+          0.0440977947504,
+          0.0354342758542,
+          0.0271134639598,
+          0.0213232350641,
+          0.0173631882716,
+          0.0153241352817
+        ],
+        "D_eff_C0": [
+          1.32428107272,
+          1.60010094948,
+          1.86008894514,
+          1.9805829407,
+          2.3532187111,
+          2.65179539055,
+          2.8690846362,
+          2.64745271288
+        ],
+        "beta_late": 0.613755727356,
+        "beta_local": [
+          0,
+          0.669041866934,
+          0.666551483625,
+          0.583757681666,
+          0.737517538925,
+          0.665441060034,
+          0.618560821033,
+          0.378278390162
+        ],
+        "beta_se": 0.0382549668149,
+        "eta": 0,
+        "m2_win": [
+          16.3163133883,
+          37.2731454478,
+          70.1734568901,
+          119.227278889,
+          195.542594347,
+          313.35779901,
+          435.750703447,
+          543.470532365
+        ],
+        "max_Q_err": 5.6342041021e-14,
+        "max_norm_err": 1.99840144433e-15,
+        "name": "integrable_YB_eta0",
+        "times": [
+          8,
+          14,
+          22,
+          32,
+          46,
+          66,
+          92,
+          128
+        ]
+      },
+      {
+        "C0": [
+          0.100611123569,
+          0.065682274168,
+          0.0502277413557,
+          0.0378203761949,
+          0.0303648912914,
+          0.0239901484464,
+          0.0197372383324,
+          0.0153361979457
+        ],
+        "D_eff_C0": [
+          0.982671025831,
+          1.31754585101,
+          1.43377220431,
+          1.7385551381,
+          1.87624195462,
+          2.09498216374,
+          2.22039140683,
+          2.64328965064
+        ],
+        "beta_late": 0.64478254211,
+        "beta_local": [
+          0,
+          0.762011622053,
+          0.593518646329,
+          0.757204271833,
+          0.605008644679,
+          0.652728735694,
+          0.587522624897,
+          0.763959303806
+        ],
+        "beta_se": 0.0157756185303,
+        "eta": 0.5,
+        "m2_win": [
+          12.7699451302,
+          29.6840555198,
+          56.8657325116,
+          93.3711366898,
+          159.812873793,
+          255.152776222,
+          370.57238672,
+          478.354819159
+        ],
+        "max_Q_err": 4.99358520645e-14,
+        "max_norm_err": 1.66533453694e-15,
+        "name": "deformed_eta0p5",
+        "times": [
+          8,
+          14,
+          22,
+          32,
+          46,
+          66,
+          92,
+          128
+        ]
+      },
+      {
+        "C0": [
+          0.12549020162,
+          0.0872617111363,
+          0.0661472700681,
+          0.052820849627,
+          0.042289486157,
+          0.0349054565436,
+          0.0293229120019,
+          0.0257287436878
+        ],
+        "D_eff_C0": [
+          0.631655838659,
+          0.746473939481,
+          0.826691751695,
+          0.891311258889,
+          0.967314032142,
+          0.989599700141,
+          1.00597714618,
+          0.939167391801
+        ],
+        "beta_late": 0.521551660347,
+        "beta_local": [
+          0,
+          0.649223827277,
+          0.612914323242,
+          0.600431176915,
+          0.612742146328,
+          0.531546377388,
+          0.524710091361,
+          0.395953620838
+        ],
+        "beta_se": 0.0218767590335,
+        "eta": 1,
+        "m2_win": [
+          7.75571706968,
+          16.6574233251,
+          29.7786166988,
+          49.2139450424,
+          76.3264923353,
+          114.212752678,
+          169.525400372,
+          262.624194302
+        ],
+        "max_Q_err": 4.66272522758e-14,
+        "max_norm_err": 1.88737914186e-15,
+        "name": "nonintegrable_Heis_eta1",
+        "times": [
+          8,
+          14,
+          22,
+          32,
+          46,
+          66,
+          92,
+          128
+        ]
+      }
+    ],
+    "samples": 3600,
+    "tau": 0.6
+  },
+  "classical_map_proof": {
+    "braid_max_err_by_eta": {
+      "0.0": 1.4890200338271771e-15,
+      "0.5": 3.4756869089458777,
+      "1.0": 0.9527562326556425
+    },
+    "haar_preserved_all_eta": true,
+    "haar_volume_jac_err_by_eta": {
+      "0.0": 9.977196846477909e-11,
+      "0.5": 5.272338121642406e-11,
+      "1.0": 5.729083873973195e-11
+    },
+    "hei_is_heisenberg": true,
+    "int_is_ishimori_sklyanin": true,
+    "small_tau_heis_angle_over_m_tau": "1",
+    "small_tau_int_angle_over_m_tau": "2/m**2",
+    "yb_broken_at_eta0p5_and_1": true,
+    "yb_exact_at_eta0": true
+  },
+  "primary_pdf_audit": {
+    "all_verified": true,
+    "private_pdf_count": 22,
+    "records": [
+      {
+        "bytes": 1439222,
+        "id": "2306.00054",
+        "keyword_hits": {
+          "Heisenberg": true,
+          "noncommuting": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "8465de2cf53ad127",
+        "url": "https://arxiv.org/abs/2306.00054",
+        "verified": true
+      },
+      {
+        "bytes": 151934,
+        "id": "1103.4094",
+        "keyword_hits": {
+          "Heisenberg": true,
+          "anisotropic": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "ce618b14f414da6a",
+        "url": "https://arxiv.org/abs/1103.4094",
+        "verified": true
+      },
+      {
+        "bytes": 375927,
+        "id": "1310.8629",
+        "keyword_hits": {
+          "diffusion": true,
+          "quadratically": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "61a9644fab96829c",
+        "url": "https://arxiv.org/abs/1310.8629",
+        "verified": true
+      },
+      {
+        "bytes": 245899,
+        "id": "1506.05049",
+        "keyword_hits": {
+          "Heisenberg": true,
+          "quasilocal": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "a555d25c1cf59c04",
+        "url": "https://arxiv.org/abs/1506.05049",
+        "verified": true
+      },
+      {
+        "bytes": 714401,
+        "id": "1806.03288",
+        "keyword_hits": {
+          "Heisenberg": true,
+          "super-diffusion": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "b89eb872f8bdc37e",
+        "url": "https://arxiv.org/abs/1806.03288",
+        "verified": true
+      },
+      {
+        "bytes": 180409,
+        "id": "1910.08266",
+        "keyword_hits": {
+          "Landau-Lifshitz": true,
+          "soft gauge": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "37b55580da56a12b",
+        "url": "https://arxiv.org/abs/1910.08266",
+        "verified": true
+      },
+      {
+        "bytes": 2828298,
+        "id": "2003.05957",
+        "keyword_hits": {
+          "Integrable Matrix": true,
+          "Landau": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "72ecd1f57dcc08a3",
+        "url": "https://arxiv.org/abs/2003.05957",
+        "verified": true
+      },
+      {
+        "bytes": 5794598,
+        "id": "2007.13753",
+        "keyword_hits": {
+          "Hydrodynamics": true,
+          "non-Abelian": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "eadac9e3e10b1474",
+        "url": "https://arxiv.org/abs/2007.13753",
+        "verified": true
+      },
+      {
+        "bytes": 1330236,
+        "id": "2009.08425",
+        "keyword_hits": {
+          "Superuniversality": true,
+          "superdiffusion": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "4155bbfdb7b9a55e",
+        "url": "https://arxiv.org/abs/2009.08425",
+        "verified": true
+      },
+      {
+        "bytes": 887333,
+        "id": "2102.02219",
+        "keyword_hits": {
+          "nearly integrable": true,
+          "superdiffusion": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "246135beafac95c4",
+        "url": "https://arxiv.org/abs/2102.02219",
+        "verified": true
+      },
+      {
+        "bytes": 1448456,
+        "id": "2104.13863",
+        "keyword_hits": {
+          "Anisotropic": true,
+          "Landau-Lifshitz": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "45b679fbfc337f83",
+        "url": "https://arxiv.org/abs/2104.13863",
+        "verified": true
+      },
+      {
+        "bytes": 1098220,
+        "id": "2108.11964",
+        "keyword_hits": {
+          "Anomalous Dynamics": true,
+          "Classical Heisenberg": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "f5ee45ee20a9f8f9",
+        "url": "https://arxiv.org/abs/2108.11964",
+        "verified": true
+      },
+      {
+        "bytes": 1001743,
+        "id": "2212.03696",
+        "keyword_hits": {
+          "KPZ": true,
+          "fluctuating hydrodynamics": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "ad70b77518e49ec0",
+        "url": "https://arxiv.org/abs/2212.03696",
+        "verified": true
+      },
+      {
+        "bytes": 1480721,
+        "id": "2303.16691",
+        "keyword_hits": {
+          "Dynamical criticality": true,
+          "spin chains": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "5766c4d531545552",
+        "url": "https://arxiv.org/abs/2303.16691",
+        "verified": true
+      },
+      {
+        "bytes": 1114241,
+        "id": "2305.15463",
+        "keyword_hits": {
+          "spin": true,
+          "superdiffusion": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "f23f6dd4da9b229c",
+        "url": "https://arxiv.org/abs/2305.15463",
+        "verified": true
+      },
+      {
+        "bytes": 1993483,
+        "id": "2306.09333",
+        "keyword_hits": {
+          "Heisenberg": true,
+          "magnetization": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "aa60bdbb8e3d147b",
+        "url": "https://arxiv.org/abs/2306.09333",
+        "verified": true
+      },
+      {
+        "bytes": 2165680,
+        "id": "2406.07150",
+        "keyword_hits": {
+          "Partial yet definite": true,
+          "isotropic": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "fc678b1cfd332e41",
+        "url": "https://arxiv.org/abs/2406.07150",
+        "verified": true
+      },
+      {
+        "bytes": 509881,
+        "id": "2501.08866",
+        "keyword_hits": {
+          "Breakdown of superdiffusion": true,
+          "SU(2)": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "40bb71fa92167e21",
+        "url": "https://arxiv.org/abs/2501.08866",
+        "verified": true
+      },
+      {
+        "bytes": 2780106,
+        "id": "2601.19894",
+        "keyword_hits": {
+          "Anomalous transport": true,
+          "classical": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "d3c187fe8213f64f",
+        "url": "https://arxiv.org/abs/2601.19894",
+        "verified": true
+      },
+      {
+        "bytes": 1731985,
+        "id": "2610.07143",
+        "keyword_hits": {
+          "Kardar": true,
+          "chaotic quantum": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "080cf4696a69e2a7",
+        "url": "https://arxiv.org/abs/2610.07143",
+        "verified": true
+      },
+      {
+        "bytes": 998397,
+        "id": "2611.33274",
+        "keyword_hits": {
+          "Anomalous Diffusion": true,
+          "Superdiffusion": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "712c73b099a14e50",
+        "url": "https://arxiv.org/abs/2611.33274",
+        "verified": true
+      },
+      {
+        "bytes": 536020,
+        "id": "hexagon_2612.04305v1",
+        "keyword_hits": {
+          "spin": true,
+          "superdiffusive": true
+        },
+        "pdf_header_ok": true,
+        "sha256_prefix": "519e035dbd3b6a55",
+        "url": "https://hexagonmath.org/pdf/2612.04305v1",
+        "verified": true
+      }
+    ],
+    "verified_count": 22
+  },
+  "theorem": "T5_Classical_SO3_Circuit_and_Primary_PDF_Audit"
+}

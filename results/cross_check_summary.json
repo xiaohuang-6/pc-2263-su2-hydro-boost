@@ -1,0 +1,49 @@
+{
+  "all_passed": true,
+  "checks": {
+    "t1_arb_matches_cpp_gl64": true,
+    "t1_checked_by_calculation": true,
+    "t1_no_go_max_dim_neg_half": true,
+    "t2_checked_by_calculation": true,
+    "t2_exact_b3_is_2_3": true,
+    "t2_exact_b5_is_1_9": true,
+    "t2_q11_matches_python_exact": true,
+    "t2_q11_xxx_positive_q11": true,
+    "t3_checked_by_calculation": true,
+    "t3_mct_matches_cpp_gl64": true,
+    "t3_spde_conserves_Q": true,
+    "t3_spde_critical_superdiffusive_vs_free": true,
+    "t3_spde_free_diffusive_near_0p5": true,
+    "t4_checked_by_calculation": true,
+    "t4_lnd_continuity_exact": true,
+    "t4_lnd_matches_sympy_n2_n3": true,
+    "t4_lnd_solver_converged": true,
+    "t4_xxx_above_5068_asym_curve": true,
+    "t5_checked_by_calculation": true,
+    "t5_classical_all_betas_finite_physical": true,
+    "t5_classical_conserves_Q_and_norm": true,
+    "t5_pdf_audit_count_22": true
+  },
+  "metrics": {
+    "t1_arb_vs_cpp_max_rel_err": 2.2367027214782626e-16,
+    "t2_q11_vs_exact_max_err": 3.4416913763379853e-15,
+    "t3_mct_mp_vs_cpp_max_err": 7.815970093361102e-14,
+    "t3_spde_betas": {
+      "SU2_4mode_critical": 0.602967126552,
+      "SU2_4mode_free_diffusion_lam0": 0.497917665078,
+      "SU2_4mode_gamma3_0p25": 0.540332420718,
+      "SU2_5mode_sound_cs_invsqrt2": 0.562102384533
+    },
+    "t3_spde_max_Q_err": 1.62742708198e-10,
+    "t4_lnd_max_continuity_err": 1.960237527853792e-14,
+    "t4_lnd_max_solver_res": 7.03677753197418e-13,
+    "t4_lnd_vs_sympy_n2_n3_err": 3.3306690738754696e-16,
+    "t5_classical_betas": {
+      "deformed_eta0p5": 0.64478254211,
+      "integrable_YB_eta0": 0.613755727356,
+      "nonintegrable_Heis_eta1": 0.521551660347
+    },
+    "t5_classical_max_Q_err": 5.6342041021e-14,
+    "t5_classical_max_norm_err": 1.99840144433e-15
+  }
+}

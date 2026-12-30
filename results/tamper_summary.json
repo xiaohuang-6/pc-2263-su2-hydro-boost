@@ -1,0 +1,142 @@
+{
+  "passed": 34,
+  "total": 34,
+  "tests": [
+    {
+      "name": "baseline_cross_check_passes",
+      "ok": true
+    },
+    {
+      "name": "refuse_dash_O_prove_t1.py",
+      "ok": true
+    },
+    {
+      "name": "refuse_dash_O_prove_t2.py",
+      "ok": true
+    },
+    {
+      "name": "refuse_dash_O_verify_cross_checks.py",
+      "ok": true
+    },
+    {
+      "name": "refuse_PYTHONOPTIMIZE_1",
+      "ok": true
+    },
+    {
+      "name": "tamper_t1_checked_false",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_checked_false",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_checked_false",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_checked_false",
+      "ok": true
+    },
+    {
+      "name": "tamper_t5_checked_false",
+      "ok": true
+    },
+    {
+      "name": "tamper_t1_inner_check",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_inner_check",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_inner_check",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_inner_check",
+      "ok": true
+    },
+    {
+      "name": "tamper_t5_inner_check",
+      "ok": true
+    },
+    {
+      "name": "tamper_t1_arb_drift",
+      "ok": true
+    },
+    {
+      "name": "tamper_t1_nogo_dim",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_b3_fraction",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_b5_fraction",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_q11_cpp_mismatch",
+      "ok": true
+    },
+    {
+      "name": "tamper_t2_q11_truncated",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_I0_mismatch",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_mct_r_mismatch",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_spde_Q_drift",
+      "ok": true
+    },
+    {
+      "name": "tamper_t3_spde_free_beta",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_lnd_n2_mismatch",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_lnd_residual",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_violates_5068",
+      "ok": true
+    },
+    {
+      "name": "tamper_t4_continuity_broken",
+      "ok": true
+    },
+    {
+      "name": "tamper_t5_classical_Q_drift",
+      "ok": true
+    },
+    {
+      "name": "tamper_t5_classical_norm_drift",
+      "ok": true
+    },
+    {
+      "name": "tamper_t5_pdf_count",
+      "ok": true
+    },
+    {
+      "name": "tamper_manifest_modified_file",
+      "ok": true
+    },
+    {
+      "name": "tamper_manifest_extra_file",
+      "ok": true
+    }
+  ]
+}

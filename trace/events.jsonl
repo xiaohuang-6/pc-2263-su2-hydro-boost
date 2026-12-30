@@ -1,0 +1,12 @@
+{"event": "start", "problem": "PC-2263", "utc": "2026-12-29T22:56Z", "note": "Reconnaissance, #5068 audit, 22 primary PDFs downloaded privately outside repo"}
+{"event": "bug_caught", "id": "boost_sbp", "note": "Early boost prototype missed +J_Qn term (||[H,Q4]||=0.217); fixed to exact 0"}
+{"event": "bug_caught", "id": "crossref_doi", "note": "Discarded guessed DOI 10.1103/PhysRevE.89.032122 (unrelated paper); used verified arXiv:1310.8629"}
+{"event": "bug_caught", "id": "t2_q3_scale", "note": "Fixed Q3_raw=16*Q3_std scaling factor 1024->256 and 128^2->64^2"}
+{"event": "slurm_run", "jid": "64172165", "pack": "64173459", "rc": 1, "note": "Zero-warning compile of 5 C++17 engines; caught t3 flux/NaN, t5 tail noise, arb.mid() brackets, #5068 N>=7 asymptotic, BiCGSTAB stagnation"}
+{"event": "slurm_run", "jid": "64173691", "pack": "64173711", "rc": 1, "note": "t1 Arb vs mpquad <1e-70 passed; caught t1 m<3 filter, t3 flux dHG!=0, t4 BiCGSTAB breakdown"}
+{"event": "slurm_run", "jid": "64183719", "pack": "64184260", "rc": 1, "note": "All 5 C++17 JSONs clean (t3 nan=0, t4 GMRES40 res<=7.04e-13, t5 Q_err<=5.63e-14, q11 8610 terms); t1 m<3 filter remained"}
+{"event": "slurm_run", "jid": "64185891", "pack": "64186634", "rc": 1, "note": "T1 15/15 True; caught prove_t2 Derivative re/im solve"}
+{"event": "slurm_run", "jid": "64190098", "rc": 1, "note": "T1 15/15 True, T2 16/16 True, T3 11/12 True; caught I0_check 1/pi->1/(2*pi) double-count"}
+{"event": "slurm_run", "jid": "64190551", "pack": "64190799", "rc": 124, "note": "T1 15/15 True, T2 16/16 True, T3 12/12 True; caught prove_t4 LUsolve expression swell"}
+{"event": "bug_caught", "id": "t4_t5_quad_tamper", "note": "Fixed prove_t4 DomainMatrix/include_j2/Lanczos+b/Jz, prove_t5 NFKC/super-diffusion, t1_ll_quad [0.05,100], test_tamper runs[5]"}
+{"event": "final_gates", "utc": "2026-12-30T04:58Z", "theorems": "T1-T5 True", "cross_check": "22/22", "tamper": "34/34", "pdfs_verified": "22/22"}

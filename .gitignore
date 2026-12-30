@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+bin/
+slurm/*.out
+slurm/*.err
+.DS_Store
